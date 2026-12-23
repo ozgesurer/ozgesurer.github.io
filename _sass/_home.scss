@@ -314,3 +314,78 @@
     gap: 1.5rem;
   }
 }
+
+// Homepage photograph above the site footer.
+.akbuk{
+  text-shadow: 0 1px 3px #061928,0 0 7px #061928bf;
+  position: relative;
+  isolation: isolate;
+  background-color: #305268;
+  color: white;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 7% 3.5%;
+  height: clamp(340px,34vw,540px);
+  box-sizing: border-box;
+  font: 15px/1.6 Arial,sans-serif;
+}
+.akbuk strong{
+  display: block;
+  font: normal clamp(36px,4vw,62px) Georgia,serif;
+  margin-bottom: 8px;
+}
+.akbuk a{
+  text-align: right;
+  color: inherit;
+  text-decoration: none;
+  font-size: 16px;
+}
+.akbuk a:hover span{
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.akbuk svg{
+  filter: drop-shadow(0 1px 2px #102332);
+  display: block;
+  width: 168px;
+  margin: 0 0 6px auto;
+}
+.akbuk small{
+  display: block;
+  font: 12px/2 monospace;
+  letter-spacing: .04em;
+  color: #fff;
+}
+@media(max-width:650px){
+.akbuk{
+  height: 510px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 22px;
+  padding: 0 6% 28px;
+  font-size: 13px;
+}
+.akbuk a{
+  text-align: left;
+  font-size: 14px;
+}
+.akbuk svg{
+  margin: 0 0 5px;
+  width: 120px;
+}
+}
+.akbuk:before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url(../images/akbuk.webp) center 49% / 133.6% auto no-repeat;
+}
+@media(max-width:650px){
+.akbuk:before{
+  background-position: center 82%;
+  background-size: auto 135%;
+}
+}
