@@ -325,14 +325,17 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  padding: 0 7% 3.5%;
-  height: clamp(340px,34vw,540px);
+  width: calc(100% - 2rem);
+  max-width: calc(1100px - 2rem);
+  margin: 0 auto 3rem;
+  padding: 0 clamp(24px, 5vw, 56px) 32px;
+  height: clamp(340px,34vw,370px);
   box-sizing: border-box;
   font: 15px/1.6 Arial,sans-serif;
 }
 .akbuk strong{
   display: block;
-  font: normal clamp(36px,4vw,62px) Georgia,serif;
+  font: normal clamp(36px,4vw,44px) Georgia,serif;
   margin-bottom: 8px;
 }
 .akbuk a{
