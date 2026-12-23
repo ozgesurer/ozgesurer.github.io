@@ -5,8 +5,9 @@
     ['Petra', 'Lesvos, Greece', 'IMG_6024', 'Sunset over the sea beneath a woven lamp', 39.33110, 26.17910, 557, 237],
     ['Trento', 'Italy', 'IMG_5690', 'A streetlamp lighting fallen leaves on cobblestones', 46.06745, 11.12382, 510, 57],
     ['Rome', 'Italy', 'IMG_5659', 'Storm clouds and bridge reflections on the Tiber', 41.90163, 12.46642, 442, 158],
-    ['Seattle', 'Washington, USA', 'IMG_5262', 'The Great Wheel and waterfront beneath scattered clouds', 47.60944, -122.34296, 172, 58],
-    ['Los Angeles', 'California, USA', 'IMG_4875', 'Clouds stretching over the city and hills', 34.11824, -118.30064, 210, 235]
+    ['Seattle', 'Washington, USA', 'IMG_5262', 'The Great Wheel and waterfront beneath scattered clouds', 47.60944, -122.34296, 243, 146],
+    ['Los Angeles', 'California, USA', 'IMG_4875', 'Clouds stretching over the city and hills', 34.11824, -118.30064, 186, 247],
+    ['Vancouver', 'British Columbia, Canada', 'vancouver', 'Boats and the Vancouver skyline reflected in the marina, framed by evergreen branches', 49.29786, -123.12222, 156, 46]
   ];
   const root = document.querySelector('.beyond');
   const map = root.querySelector('.atlas');
