@@ -6,8 +6,9 @@
     ['Trento', 'Italy', 'IMG_5690', 'A streetlamp lighting fallen leaves on cobblestones', 46.06745, 11.12382, 510, 57],
     ['Rome', 'Italy', 'IMG_5659', 'Storm clouds and bridge reflections on the Tiber', 41.90163, 12.46642, 442, 158],
     ['Seattle', 'Washington, USA', 'IMG_5262', 'The Great Wheel and waterfront beneath scattered clouds', 47.60944, -122.34296, 243, 146],
-    ['Los Angeles', 'California, USA', 'IMG_4875', 'Clouds stretching over the city and hills', 34.11824, -118.30064, 186, 247],
-    ['Vancouver', 'British Columbia, Canada', 'vancouver', 'Boats and the Vancouver skyline reflected in the marina, framed by evergreen branches', 49.29786, -123.12222, 156, 46]
+    ['Los Angeles', 'California, USA', 'IMG_4875', 'Clouds stretching over the city and hills', 34.11824, -118.30064, 186, 349],
+    ['Vancouver', 'British Columbia, Canada', 'vancouver', 'Boats and the Vancouver skyline reflected in the marina, framed by evergreen branches', 49.29786, -123.12222, 156, 46],
+    ['San Francisco', 'California, USA', 'san-francisco', 'Golden Gate Bridge above the rocky shoreline', 37.79380, -122.48303, 195, 247]
   ];
   const root = document.querySelector('.beyond');
   const map = root.querySelector('.atlas');
@@ -30,6 +31,7 @@
       <a href="https://www.google.com/maps/search/?api=1&query=${lat},${lon}" aria-label="View ${city} on Google Maps">${coordinate(lat,'N','S')} · ${coordinate(lon,'E','W')} ↗</a></div>`;
     const photo = card.querySelector('button');
     if (file === 'akbuk') photo.classList.add('wide-source');
+    if (file === 'san-francisco') photo.classList.add('panorama');
     pin.ariaLabel = photo.ariaLabel = 'Open photograph of ' + city;
     pin.onclick = photo.onclick = () => {
       const holder = modal.querySelector('.large');

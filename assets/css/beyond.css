@@ -22,3 +22,6 @@
   .places { grid-template-columns:1fr; }
   .atlas button { font-size:11px; padding:5px 6px; }
 }
+
+.beyond .panorama img { object-position:75% center; }
+.beyond .large.panorama { aspect-ratio:16/9; }
