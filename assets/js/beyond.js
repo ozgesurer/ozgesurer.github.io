@@ -1,0 +1,45 @@
+(() => {
+  // Last two values position each label separately from the geographic pin.
+  const places = [
+    ['Akbük', 'Muğla, Türkiye', 'akbuk', 'Sailboats anchored between wooded hills', 37.03289, 28.09879, 750, 191],
+    ['Petra', 'Lesvos, Greece', 'IMG_6024', 'Sunset over the sea beneath a woven lamp', 39.33110, 26.17910, 557, 237],
+    ['Trento', 'Italy', 'IMG_5690', 'A streetlamp lighting fallen leaves on cobblestones', 46.06745, 11.12382, 510, 57],
+    ['Rome', 'Italy', 'IMG_5659', 'Storm clouds and bridge reflections on the Tiber', 41.90163, 12.46642, 442, 158],
+    ['Seattle', 'Washington, USA', 'IMG_5262', 'The Great Wheel and waterfront beneath scattered clouds', 47.60944, -122.34296, 172, 58],
+    ['Los Angeles', 'California, USA', 'IMG_4875', 'Clouds stretching over the city and hills', 34.11824, -118.30064, 210, 235]
+  ];
+  const root = document.querySelector('.beyond');
+  const map = root.querySelector('.atlas');
+  const svg = map.querySelector('svg');
+  const modal = root.querySelector('dialog');
+  const coordinate = (n, pos, neg) => Math.abs(n).toFixed(5) + '° ' + (n < 0 ? neg : pos);
+  modal.querySelector('button').onclick = () => modal.close();
+  modal.onclick = e => { if (e.target === modal) modal.close(); };
+  places.forEach(([city, region, file, alt, lat, lon, lx, ly]) => {
+    const x = 3 * (180 + lon), y = 3 * (90 - lat);
+    svg.insertAdjacentHTML('beforeend', `<line x1="${x}" y1="${y}" x2="${lx}" y2="${ly}" stroke="#275654" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="4" fill="#a34323" stroke="white"/>`);
+    const pin = document.createElement('button');
+    pin.textContent = city;
+    pin.style.left = lx / 10.8 + '%';
+    pin.style.top = ly / 4.5 + '%';
+    map.append(pin);
+    const card = document.createElement('article');
+    card.innerHTML = `<button class="photo"><img loading="lazy" src="/images/beyond/${file}.webp" alt="${alt}"></button>
+      <div class="caption"><strong>${city}, ${region}</strong>
+      <a href="https://www.google.com/maps/search/?api=1&query=${lat},${lon}" aria-label="View ${city} on Google Maps">${coordinate(lat,'N','S')} · ${coordinate(lon,'E','W')} ↗</a></div>`;
+    const photo = card.querySelector('button');
+    if (file === 'akbuk') photo.classList.add('wide-source');
+    pin.ariaLabel = photo.ariaLabel = 'Open photograph of ' + city;
+    pin.onclick = photo.onclick = () => {
+      const holder = modal.querySelector('.large');
+      holder.className = 'large ' + photo.className;
+      const image = photo.firstChild.cloneNode();
+      image.loading = 'eager';
+      holder.replaceChildren(image);
+      modal.querySelector('.details').replaceChildren(card.lastElementChild.cloneNode(true));
+      modal.showModal();
+    };
+    root.querySelector('.places').append(card);
+  });
+  map.hidden = false;
+})();
