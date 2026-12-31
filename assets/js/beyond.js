@@ -6,14 +6,15 @@
     ['Trento', 'Italy', 'IMG_5690', 'A streetlamp lighting fallen leaves on cobblestones', 46.06745, 11.12382, 579, 67],
     ['Rome', 'Italy', 'IMG_5659', 'Storm clouds and bridge reflections on the Tiber', 41.90163, 12.46642, 481, 160],
     ['Seattle', 'Washington, USA', 'IMG_5262', 'The Great Wheel and waterfront beneath scattered clouds', 47.60944, -122.34296, 124, 127],
-    ['Los Angeles', 'California, USA', 'IMG_4875', 'Clouds stretching over the city and hills', 34.11824, -118.30064, 247, 207],
+    ['Los Angeles', 'California, USA', 'IMG_4875', 'Clouds stretching over the city and hills', 34.11824, -118.30064, 248, 169],
     ['Vancouver', 'British Columbia, Canada', 'vancouver', 'Boats and the Vancouver skyline reflected in the marina, framed by evergreen branches', 49.29786, -123.12222, 176, 83],
     ['San Francisco', 'California, USA', 'san-francisco', 'Golden Gate Bridge above the rocky shoreline', 37.79380, -122.48303, 139, 186],
     ['Evanston', 'Illinois, USA', 'evanston', 'Snow along the Lake Michigan shoreline beneath pink and gray clouds', 42.05161, -87.67086, 271, 97],
     ['Bolzano', 'Italy', 'bolzano', 'Cyclists crossing Piazza Walther beneath the cathedral spire and mountains', 46.49853, 11.35464, 677, 103],
-    ['New York', 'NY, USA', 'dumbo', 'Manhattan Bridge framing the Empire State Building from Washington Street in DUMBO, Brooklyn', 40.70330, -73.98958, 363, 176],
+    ['New York', 'NY, USA', 'dumbo', 'Manhattan Bridge framing the Empire State Building from Washington Street in DUMBO, Brooklyn', 40.70330, -73.98958, 363, 151],
     ['Lake Como', 'Italy', 'lake-como', 'Hillside homes above Lake Como in Cernobbio', 45.84594, 9.07514, 474, 108],
-    ['London', 'United Kingdom', 'london', 'Leafy branches framing the stone arches and lamps at the Palace of Westminster', 51.50097, -0.12539, 486, 68]
+    ['London', 'United Kingdom', 'london', 'Leafy branches framing the stone arches and lamps at the Palace of Westminster', 51.50097, -0.12539, 486, 68],
+    ['Puerto Vallarta', 'Mexico', 'puerto-vallarta', 'A gull perched on a seahorse sculpture above the waves at sunset', 20.59639, -105.24008, 341, 209]
   ];
   const root = document.querySelector('.beyond');
   const map = root.querySelector('.atlas');
@@ -61,7 +62,8 @@
     const photo = card.querySelector('button');
     if (file === 'dumbo') photo.classList.add('portrait');
     if (file === 'akbuk') photo.classList.add('wide-source');
-    if (['san-francisco', 'evanston', 'bolzano', 'lake-como', 'london'].includes(file)) photo.classList.add('panorama');
+    if (['san-francisco', 'evanston', 'bolzano', 'lake-como', 'london', 'puerto-vallarta'].includes(file)) photo.classList.add('panorama');
+    if (file === 'puerto-vallarta') photo.firstChild.style.objectPosition = 'left center';
     pin.ariaLabel = photo.ariaLabel = 'Open photograph of ' + city;
     pin.onclick = photo.onclick = () => {
       const holder = modal.querySelector('.large');
