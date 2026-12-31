@@ -3,10 +3,23 @@
 .beyond p { max-width:65ch; line-height:1.55; }
 .beyond button { cursor:pointer; border:0; padding:0; }
 .beyond button:focus-visible { outline:3px solid #c75b2d; outline-offset:3px; }
-.beyond .atlas { position:relative; margin:1.5rem 0 2rem; background:#f1f6f5 url(/images/beyond/world.svg) center/100% 100% no-repeat; }
+.beyond .atlas:not([hidden]) { display:grid; grid-template-columns:1fr 1fr; gap:1.4rem; margin:1.5rem 0 2rem; }
+.atlas section { min-width:0; border:1px solid #d5e0db; border-radius:10px; overflow:hidden; background:#f1f6f5; }
+.atlas header { display:flex; gap:12px; align-items:center; padding:16px 18px 4px; font:600 11px/1.5 sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#335955; }
+.atlas header::after { content:""; flex:1; height:1px; background:#cadbd5; }
+.atlas .map-panel { position:relative; }
 .atlas svg { display:block; width:100%; }
-.atlas button { position:absolute; transform:translate(-50%,-50%); background:#204c4b; color:white; font:600 13px/1.3 sans-serif; padding:6px 10px; border-radius:20px; white-space:nowrap; }
-.atlas button:hover { background:#944526; }
+.atlas line { stroke:#42645e; stroke-width:.7; }
+.atlas circle { fill:#ab4524; stroke:white; stroke-width:.6; }
+.atlas .selected { stroke:#a53913; stroke-width:1.2; }
+.beyond .atlas button { position:absolute; transform:translate(-50%,-50%); background:#fffefa; color:#183f3d; font:600 13px/1.3 sans-serif; padding:6px 10px; border-radius:5px; white-space:nowrap; box-shadow:0 1px 4px #17373222; }
+.beyond .atlas button:is(:hover,:focus-visible) { background:#204c4b; color:white; }
+@media(max-width:879px) {
+  .beyond .atlas:not([hidden]) { grid-template-columns:1fr; }
+}
+@media(max-width:450px) {
+  .beyond .atlas button { font-size:11px; padding:5px 6px; }
+}
 .places { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2rem 1.4rem; }
 .beyond .photo { display:block; aspect-ratio:4/3; width:100%; overflow:hidden; background:#eef3f3; cursor:zoom-in; }
 .beyond .photo img { display:block; width:100%; height:100%; object-fit:cover; margin:0; }
@@ -20,7 +33,7 @@
 .beyond .large { cursor:auto; }
 @media(max-width:750px) {
   .places { grid-template-columns:1fr; }
-  .atlas button { font-size:11px; padding:5px 6px; }
+
 }
 
 .beyond .panorama img { object-position:75% center; }
