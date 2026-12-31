@@ -10,7 +10,8 @@
     ['Vancouver', 'British Columbia, Canada', 'vancouver', 'Boats and the Vancouver skyline reflected in the marina, framed by evergreen branches', 49.29786, -123.12222, 156, 46],
     ['San Francisco', 'California, USA', 'san-francisco', 'Golden Gate Bridge above the rocky shoreline', 37.79380, -122.48303, 195, 247],
     ['Evanston', 'Illinois, USA', 'evanston', 'Snow along the Lake Michigan shoreline beneath pink and gray clouds', 42.05161, -87.67086, 515, 370],
-    ['Bolzano', 'Italy', 'bolzano', 'Cyclists crossing Piazza Walther beneath the cathedral spire and mountains', 46.49853, 11.35464, 749, 55]
+    ['Bolzano', 'Italy', 'bolzano', 'Cyclists crossing Piazza Walther beneath the cathedral spire and mountains', 46.49853, 11.35464, 749, 55],
+    ['New York', 'NY, USA', 'dumbo', 'Manhattan Bridge framing the Empire State Building from Washington Street in DUMBO, Brooklyn', 40.70330, -73.98958, 795, 350]
   ];
   const root = document.querySelector('.beyond');
   const map = root.querySelector('.atlas');
@@ -32,6 +33,7 @@
       <div class="caption"><strong>${city}, ${region}</strong>
       <a href="https://www.google.com/maps/search/?api=1&query=${lat},${lon}" aria-label="View ${city} on Google Maps">${coordinate(lat,'N','S')} · ${coordinate(lon,'E','W')} ↗</a></div>`;
     const photo = card.querySelector('button');
+    if (file === 'dumbo') photo.classList.add('portrait');
     if (file === 'akbuk') photo.classList.add('wide-source');
     if (['san-francisco', 'evanston', 'bolzano'].includes(file)) photo.classList.add('panorama');
     pin.ariaLabel = photo.ariaLabel = 'Open photograph of ' + city;
