@@ -12,7 +12,8 @@
     ['Evanston', 'Illinois, USA', 'evanston', 'Snow along the Lake Michigan shoreline beneath pink and gray clouds', 42.05161, -87.67086, 271, 97],
     ['Bolzano', 'Italy', 'bolzano', 'Cyclists crossing Piazza Walther beneath the cathedral spire and mountains', 46.49853, 11.35464, 677, 103],
     ['New York', 'NY, USA', 'dumbo', 'Manhattan Bridge framing the Empire State Building from Washington Street in DUMBO, Brooklyn', 40.70330, -73.98958, 363, 176],
-    ['Lake Como', 'Italy', 'lake-como', 'Hillside homes above Lake Como in Cernobbio', 45.84594, 9.07514, 474, 101]
+    ['Lake Como', 'Italy', 'lake-como', 'Hillside homes above Lake Como in Cernobbio', 45.84594, 9.07514, 474, 108],
+    ['London', 'United Kingdom', 'london', 'Leafy branches framing the stone arches and lamps at the Palace of Westminster', 51.50097, -0.12539, 486, 68]
   ];
   const root = document.querySelector('.beyond');
   const map = root.querySelector('.atlas');
@@ -60,7 +61,7 @@
     const photo = card.querySelector('button');
     if (file === 'dumbo') photo.classList.add('portrait');
     if (file === 'akbuk') photo.classList.add('wide-source');
-    if (['san-francisco', 'evanston', 'bolzano', 'lake-como'].includes(file)) photo.classList.add('panorama');
+    if (['san-francisco', 'evanston', 'bolzano', 'lake-como', 'london'].includes(file)) photo.classList.add('panorama');
     pin.ariaLabel = photo.ariaLabel = 'Open photograph of ' + city;
     pin.onclick = photo.onclick = () => {
       const holder = modal.querySelector('.large');
