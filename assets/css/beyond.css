@@ -25,3 +25,6 @@
 
 .beyond .panorama img { object-position:75% center; }
 .beyond .large.panorama { aspect-ratio:16/9; }
+.beyond dialog:has(.portrait) { width:min(94vw, 60vh); }
+.beyond .large.portrait { aspect-ratio:3/4; }
+.beyond .large.portrait img { object-fit:contain; }
